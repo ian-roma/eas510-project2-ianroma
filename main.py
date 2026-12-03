@@ -18,6 +18,7 @@ AI Disclaimer: While I did not use generative AI to generate any code, I used Cl
 # Below are the imports - these load the tools from pandas and scikit learns
     # google AI helped me understand what each of these imports were doing specifically
 
+import sys # lets the script read what I typed after "python main.py" (eg --full)
 from pathlib import Path # file and folder paths
 import pandas as pd # load in pandas
 from sklearn.compose import ColumnTransformer # imports ColumnTransformer to apply different preprocessing steps to specific subsets of columns simultaneously
@@ -31,7 +32,9 @@ from sklearn.tree import DecisionTreeClassifier # imports decision tree model
 # Below state which files to read and which variables are numbers and which are text
 # The names of the variables match those that I operationalized directly in Stata (See clean_data.do for how I cleaned the files)
 
-DATA = "data/sample/ces_clean_sample.csv" # this is just a sample of the full data, for minimal examination - for the full dataset (400k+ observations), see data/clean/ces_clean_full.csv)
+FULL = "--full" in sys.argv # true if I run: python main.py --full
+DATA = "data/clean/ces_clean_full.csv" if FULL else "data/sample/ces_clean_sample.csv" # full file (459k rows but not on GitHub) or the 16k sample
+OUT = Path("results/full") if FULL else Path("results/sample") # save full and sample results in separate folders
 NUMERIC = [ "age", "educ", "income", "news_interest", "voted_primary", "voted_prior_pres"] # features that are already numeric
 CATEGORICAL = ["race_group", "housing", "party", "state"] # categorical features that I will make numeric/binary
 
@@ -90,9 +93,8 @@ for name, model in models.items(): # basic for loop; used Claude AI to help with
 
 results = pd.DataFrame(rows).round(3) # presents results in a table (rounded to 3 decimal places)
 print(results.to_string(index=False)) # print said table
-Path("results").mkdir(exist_ok=True) # make the results folder
-results.to_csv(f"results/metrics_{Path(DATA).stem}.csv", index=False) # save results in folder
-
+OUT.mkdir(parents=True, exist_ok=True) # amke results/sample or results/full 
+results.to_csv(OUT / f"metrics_{Path(DATA).stem}.csv", index=False) # results/full/metrics_ces_clean_full.csv
     # note to self: after each edit, 
     # python main.py
     # git add main.py
