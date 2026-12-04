@@ -7,11 +7,12 @@ Sources: Geron (2022)
     Ch. 3: DummyClassifier, confusion matrix, accuracy, precision, recall, F1
     Ch. 6: DecisionTreeClassifier 
 
-AI Disclaimer: While I did not use generative AI to generate any code, I used Claude and/or Google AI to:
+AI Disclaimer: I used Claude and/or Google AI to:
     1: Guide me to sections of Geron (2022) that could be helpful in building the decision tree;
     2: Answer to any confusion I had regarding specific concepts or packages - which packages to download;
     3: Explain how decision trees are used in applied GOTV campaigns - i.e., general guidance to specific variables and observational n requirements; and 
     4: Explain errors so I could debug my code independently 
+    5. Generate templates and initial structures
 
 """
 
@@ -23,6 +24,7 @@ from pathlib import Path # file and folder paths
 import pandas as pd # load in pandas
 from sklearn.compose import ColumnTransformer # imports ColumnTransformer to apply different preprocessing steps to specific subsets of columns simultaneously
 from sklearn.dummy import DummyClassifier # the baseline model which ignores input features
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_score # grid search, the 5 CV folds, and CV scores
 from sklearn.impute import SimpleImputer # fills in missing values with summary statistics (median)
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score # ch. 3 assessment scores
 from sklearn.pipeline import make_pipeline # chains multiple processes into a single process
@@ -35,6 +37,7 @@ from sklearn.tree import DecisionTreeClassifier # imports decision tree model
 FULL = "--full" in sys.argv # true if I run: python main.py --full
 DATA = "data/clean/ces_clean_full.csv" if FULL else "data/sample/ces_clean_sample.csv" # full file (459k rows but not on GitHub) or the 16k sample
 OUT = Path("results/full") if FULL else Path("results/sample") # save full and sample results in separate folders
+OUT.mkdir(parents=True, exist_ok=True) # amke results/sample or results/full 
 NUMERIC = [ "age", "educ", "income", "news_interest", "voted_primary", "voted_prior_pres"] # features that are already numeric
 CATEGORICAL = ["race_group", "housing", "party", "state"] # categorical features that I will make numeric/binary
 
@@ -73,6 +76,8 @@ models = {
     "dummy": DummyClassifier(strategy="most_frequent"), # the baseline dummy predicts that everyone votes
     "tree_one": make_pipeline(prep, DecisionTreeClassifier(random_state=42)), # the first tree: no size limits yet; random set at 42 for replicability 
 }
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) # 5 folds of 2010-2020, each with the same voter/non-voter mix
+
 
 # Below fits and scores
 # Each model trains on 2010-20, then predicts both the training years and the test years
@@ -81,11 +86,12 @@ models = {
 rows = [] # empty list; one row of scores is added per model per dataset
 for name, model in models.items(): # basic for loop; used Claude AI to help with the basic structure of a for loop in python
     model.fit(X_train, y_train) # train on 2010-2020 elections (for the tree: prep learns medians/categories, then the tree learns its splits)
+    rows.append({"model": name, "data": "5-fold CV 2010-2020", "accuracy": cross_val_score(model, X_train, y_train, cv=cv).mean()}) # average accuracy on held-out folds: used to compare models
     for data_name, X, y in [("train 2010-2020", X_train, y_train), ("test 2022+2024", X_test, y_test)]: # score on training, then on test
         pred = model.predict(X) # prediction step... voted (1) or not (0) for each individual respondent 
         rows.append({"model": name, "data": data_name, # append rows of scores) 
-                     "accuracy": accuracy_score(y, pred), "precision": precision_score(y, pred), # print accuracy score: share of correct guesses (i.e., of predicted voters, share who voted))
-                     "recall": recall_score(y, pred), "f1": f1_score(y, pred)}) # print recall scores: of actual voters, share the model caught; print F1: combines precision and recall 
+                     "accuracy": accuracy_score(y, pred), "precision": precision_score(y, pred), # print accuracy and precision
+                     "recall": recall_score(y, pred), "f1": f1_score(y, pred)}) # print recall scores
     print(f"{name} confusion matrix on test [[TN FP] [FN TP]]:\n{confusion_matrix(y_test, model.predict(X_test))}") # prints confusion matrix
 
 # print and save the general scores
@@ -93,7 +99,6 @@ for name, model in models.items(): # basic for loop; used Claude AI to help with
 
 results = pd.DataFrame(rows).round(3) # presents results in a table (rounded to 3 decimal places)
 print(results.to_string(index=False)) # print said table
-OUT.mkdir(parents=True, exist_ok=True) # amke results/sample or results/full 
 results.to_csv(OUT / f"metrics_{Path(DATA).stem}.csv", index=False) # results/full/metrics_ces_clean_full.csv
     # note to self: after each edit, 
     # python main.py

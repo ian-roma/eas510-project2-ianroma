@@ -1,5 +1,7 @@
 model,data,accuracy,precision,recall,f1
+dummy,5-fold CV 2010-2020,0.591,,,
 dummy,train 2010-2020,0.591,0.591,1.0,0.743
 dummy,test 2022+2024,0.592,0.592,1.0,0.743
+tree_one,5-fold CV 2010-2020,0.702,,,
 tree_one,train 2010-2020,0.982,0.996,0.974,0.985
 tree_one,test 2022+2024,0.715,0.754,0.77,0.762
