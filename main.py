@@ -75,6 +75,7 @@ print(len(train), len(test)) # prints the number of training and test rows
 models = {
     "dummy": DummyClassifier(strategy="most_frequent"), # the baseline dummy predicts that everyone votes
     "tree_one": make_pipeline(prep, DecisionTreeClassifier(random_state=42)), # the first tree: no size limits yet; random set at 42 for replicability 
+    "tree_depth3": make_pipeline(prep, DecisionTreeClassifier(max_depth=3, random_state=42)),  # experiment 1: at most 3 questions deep
 }
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) # 5 folds of 2010-2020, each with the same voter/non-voter mix
 
