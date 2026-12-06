@@ -40,6 +40,9 @@ OUT = Path("results/full") if FULL else Path("results/sample") # save full and s
 OUT.mkdir(parents=True, exist_ok=True) # amke results/sample or results/full 
 NUMERIC = [ "age", "educ", "income", "news_interest", "voted_primary", "voted_prior_pres"] # features that are already numeric
 CATEGORICAL = ["race_group", "housing", "party", "state"] # categorical features that I will make numeric/binary
+MAX_DEPTH = [3, 4, 5, 6]  # readable trees only: at most 6 questions deep 
+MIN_LEAF = [500, 1000, 2000] if FULL else [25, 50, 100]  # smallest group a leaf may hold 
+
 
 # Below I load and split the data by year
 # the model learns from 2010-2020 and is tested on 2022 and 2024 (elections it never saw)
@@ -82,6 +85,14 @@ models = {
 }
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) # 5 folds of 2010-2020, each with the same voter/non-voter mix
 
+# Grid search: try every depth x leaf-size pair on the same 5 folds and keep the best by CV accuracy
+grid = {"decisiontreeclassifier__max_depth": MAX_DEPTH,  # every depth in the list...
+        "decisiontreeclassifier__min_samples_leaf": MIN_LEAF}  # ...paired with every leaf size: 4 x 3 = 12 combinations
+search = GridSearchCV(make_pipeline(prep, DecisionTreeClassifier(random_state=42)), grid, cv=cv, scoring="accuracy")  # score each combination by CV accuracy
+search.fit(X_train, y_train)  # fits 12 combinations x 5 folds = 60 trees, all on 2010-2020 only
+print("best settings:", search.best_params_, "| CV accuracy:", round(search.best_score_, 3))  # the winning combination
+pd.DataFrame(search.cv_results_)[["params", "mean_test_score", "rank_test_score"]].round(4).to_csv(OUT / "grid_search.csv", index=False)  # save every combination's CV score
+models["tuned_tree"] = search.best_estimator_  # the winner becomes the final model, scored in the loop below like the others
 
 # Below fits and scores
 # Each model trains on 2010-20, then predicts both the training years and the test years
@@ -90,7 +101,8 @@ cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) # 5 folds of 201
 rows = [] # empty list; one row of scores is added per model per dataset
 for name, model in models.items(): # basic for loop; used Claude AI to help with the basic structure of a for loop in python
     model.fit(X_train, y_train) # train on 2010-2020 elections (for the tree: prep learns medians/categories, then the tree learns its splits)
-    rows.append({"model": name, "data": "5-fold CV 2010-2020", "accuracy": cross_val_score(model, X_train, y_train, cv=cv).mean()}) # average accuracy on held-out folds: used to compare models
+    rows.append({"model": name, "data": "5-fold CV 2010-2020", "accuracy": cross_val_score(model, X_train, y_train, cv=cv).mean(),  # average accuracy on held-out folds: used to compare models
+                "leaves": model[-1].get_n_leaves() if name != "dummy" else 1})  # number of leaves = number of voter profiles the tree ends with
     for data_name, X, y in [("train 2010-2020", X_train, y_train), ("test 2022+2024", X_test, y_test)]: # score on training, then on test
         pred = model.predict(X) # prediction step... voted (1) or not (0) for each individual respondent 
         rows.append({"model": name, "data": data_name, # append rows of scores) 
