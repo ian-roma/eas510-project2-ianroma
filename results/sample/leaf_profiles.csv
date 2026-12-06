@@ -1,0 +1,23 @@
+leaf,people_train,turnout_train,turnout_2022,turnout_2024,middle_train,middle_2022,middle_2024,rule
+8,208,0.029,0.028,0.03,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ <= 2.5 AND party_Not Sure > 0.5 AND age <= 57.5
+15,137,0.088,0.0,0.0,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ > 2.5 AND party_Not Sure > 0.5 AND income <= 6.5
+21,47,0.128,0.0,0.25,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND age <= 29.5 AND party_Not Sure > 0.5
+9,30,0.133,0.0,0.3,False,False,True,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ <= 2.5 AND party_Not Sure > 0.5 AND age > 57.5
+6,802,0.142,0.056,0.116,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ <= 2.5 AND party_Not Sure <= 0.5 AND age > 19.5
+16,47,0.234,,0.25,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ > 2.5 AND party_Not Sure > 0.5 AND income > 6.5
+12,791,0.24,0.087,0.217,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ > 2.5 AND party_Not Sure <= 0.5 AND news_interest <= 3.5
+24,111,0.243,0.13,0.214,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND age > 29.5 AND state_CA > 0.5
+5,88,0.261,0.125,0.083,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ <= 2.5 AND party_Not Sure <= 0.5 AND age <= 19.5
+20,797,0.312,0.219,0.208,True,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND age <= 29.5 AND party_Not Sure <= 0.5
+13,284,0.331,0.304,0.389,True,True,True,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND educ > 2.5 AND party_Not Sure <= 0.5 AND news_interest > 3.5
+28,245,0.412,0.267,0.414,True,False,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND age <= 68.5 AND state_CA > 0.5
+23,920,0.417,0.316,0.483,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND age > 29.5 AND state_CA <= 0.5
+31,55,0.436,0.625,0.722,True,True,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND age > 68.5 AND state_FL > 0.5
+27,3082,0.536,0.488,0.614,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND age <= 68.5 AND state_CA <= 0.5
+30,649,0.646,0.596,0.627,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND age > 68.5 AND state_FL <= 0.5
+34,25,0.72,1.0,1.0,False,False,False,voted_primary > 0.5 AND news_interest <= 1.5 AND age <= 39.5
+42,26,0.808,1.0,,False,False,False,voted_primary > 0.5 AND news_interest > 1.5 AND state_CT > 0.5
+38,44,0.909,0.889,1.0,False,False,False,voted_primary > 0.5 AND news_interest > 1.5 AND state_CT <= 0.5 AND age <= 22.5
+35,38,0.921,0.947,0.875,False,False,False,voted_primary > 0.5 AND news_interest <= 1.5 AND age > 39.5
+40,791,0.971,0.951,0.993,False,False,False,voted_primary > 0.5 AND news_interest > 1.5 AND state_CT <= 0.5 AND age > 22.5 AND news_interest <= 3.5
+41,2783,0.987,0.979,0.988,False,False,False,voted_primary > 0.5 AND news_interest > 1.5 AND state_CT <= 0.5 AND age > 22.5 AND news_interest > 3.5

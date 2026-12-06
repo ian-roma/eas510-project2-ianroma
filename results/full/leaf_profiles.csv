@@ -1,0 +1,54 @@
+leaf,people_train,turnout_train,turnout_2022,turnout_2024,middle_train,middle_2022,middle_2024,rule
+21,3167,0.063,0.018,0.032,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ <= 2.5 AND age <= 57.5 AND income <= 3.5
+22,3442,0.083,0.034,0.052,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ <= 2.5 AND age <= 57.5 AND income > 3.5
+29,2129,0.089,0.033,0.11,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ > 2.5 AND age <= 43.5 AND housing_Rent > 0.5
+24,520,0.094,0.034,0.065,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ <= 2.5 AND age > 57.5 AND income <= 3.5
+25,616,0.109,0.042,0.132,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ <= 2.5 AND age > 57.5 AND income > 3.5
+7,5078,0.12,0.031,0.079,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest <= 2.5 AND educ <= 2.5 AND party_Independent > 0.5
+28,1856,0.131,0.07,0.159,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ > 2.5 AND age <= 43.5 AND housing_Rent <= 0.5
+31,659,0.135,0.038,0.167,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ > 2.5 AND age > 43.5 AND news_interest <= 2.5
+37,613,0.137,0.147,,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White <= 0.5 AND age <= 21.5 AND income <= 5.5
+38,521,0.163,0.167,,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White <= 0.5 AND age <= 21.5 AND income > 5.5
+6,6434,0.176,0.049,0.129,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest <= 2.5 AND educ <= 2.5 AND party_Independent <= 0.5
+10,5559,0.184,0.072,0.145,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest <= 2.5 AND educ > 2.5 AND housing_Rent > 0.5
+14,6315,0.186,0.064,0.147,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest > 2.5 AND educ <= 2.5 AND housing_Rent > 0.5
+32,565,0.195,0.02,0.216,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure > 0.5 AND educ > 2.5 AND age > 43.5 AND news_interest > 2.5
+9,5672,0.23,0.112,0.203,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest <= 2.5 AND educ > 2.5 AND housing_Rent <= 0.5
+13,7003,0.247,0.123,0.223,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest > 2.5 AND educ <= 2.5 AND housing_Rent <= 0.5
+16,6921,0.253,0.136,0.264,False,False,False,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest > 2.5 AND educ > 2.5 AND race_group_White <= 0.5
+40,3304,0.262,0.088,0.117,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White <= 0.5 AND age > 21.5 AND educ <= 2.5
+44,2976,0.289,0.149,0.156,False,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White > 0.5 AND age <= 30.5 AND educ <= 2.5
+17,11422,0.335,0.226,0.345,True,False,True,voted_primary <= 0.5 AND voted_prior_pres <= 0.5 AND party_Not Sure <= 0.5 AND news_interest > 2.5 AND educ > 2.5 AND race_group_White > 0.5
+41,15180,0.336,0.246,0.341,True,False,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White <= 0.5 AND age > 21.5 AND educ > 2.5
+47,3168,0.367,0.222,0.261,True,False,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White > 0.5 AND age > 30.5 AND educ <= 2.5
+45,14353,0.392,0.314,0.333,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White > 0.5 AND age <= 30.5 AND educ > 2.5
+52,6538,0.411,0.277,0.378,True,False,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White <= 0.5 AND age <= 53.5 AND news_interest <= 3.5
+53,5543,0.465,0.353,0.445,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White <= 0.5 AND age <= 53.5 AND news_interest > 3.5
+48,13252,0.491,0.442,0.652,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age <= 40.5 AND race_group_White > 0.5 AND age > 30.5 AND educ > 2.5
+59,14402,0.498,0.377,0.399,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White > 0.5 AND educ <= 2.5 AND news_interest <= 3.5
+55,13388,0.508,0.461,0.514,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White <= 0.5 AND age > 53.5 AND state_OH <= 0.5
+60,13197,0.581,0.53,0.513,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White > 0.5 AND educ <= 2.5 AND news_interest > 3.5
+62,56499,0.592,0.615,0.709,True,True,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White > 0.5 AND educ > 2.5 AND state_NY <= 0.5
+56,534,0.612,0.495,0.475,True,True,True,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White <= 0.5 AND age > 53.5 AND state_OH > 0.5
+63,4386,0.701,0.667,0.815,False,True,False,voted_primary <= 0.5 AND voted_prior_pres > 0.5 AND age > 40.5 AND race_group_White > 0.5 AND educ > 2.5 AND state_NY > 0.5
+68,524,0.853,0.781,1.0,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest <= 3.5 AND age <= 24.5 AND income <= 5.5
+89,627,0.903,0.803,0.938,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest <= 2.5 AND voted_prior_pres <= 0.5
+101,712,0.909,0.88,0.988,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN > 0.5 AND age <= 55.5
+69,692,0.922,0.877,0.966,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest <= 3.5 AND age <= 24.5 AND income > 5.5
+104,742,0.923,0.95,0.995,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN > 0.5 AND age > 55.5 AND age > 63.5
+71,835,0.925,0.893,0.971,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest <= 3.5 AND age > 24.5 AND educ <= 4.5
+78,607,0.932,0.979,0.979,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat <= 0.5 AND housing_Own <= 0.5 AND party_Independent <= 0.5
+73,514,0.934,0.916,0.988,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest <= 3.5 AND age > 24.5 AND educ > 4.5 AND party_Democrat <= 0.5
+103,507,0.935,0.932,0.988,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN > 0.5 AND age > 55.5 AND age <= 63.5
+95,936,0.946,0.936,0.949,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest > 2.5 AND housing_Own <= 0.5 AND voted_prior_pres <= 0.5
+91,2562,0.947,0.952,0.974,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest <= 2.5 AND voted_prior_pres > 0.5 AND income <= 5.5
+82,731,0.949,0.912,0.964,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat > 0.5 AND educ <= 4.5
+74,595,0.95,0.947,0.959,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest <= 3.5 AND age > 24.5 AND educ > 4.5 AND party_Democrat > 0.5
+79,504,0.954,0.962,0.935,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat <= 0.5 AND housing_Own <= 0.5 AND party_Independent > 0.5
+80,653,0.956,0.958,0.944,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat <= 0.5 AND housing_Own > 0.5
+98,1674,0.961,0.967,0.963,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest > 2.5 AND housing_Own > 0.5 AND voted_prior_pres <= 0.5
+84,639,0.969,0.969,0.977,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat > 0.5 AND educ > 4.5 AND age <= 27.5
+92,2507,0.97,0.937,0.992,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest <= 2.5 AND voted_prior_pres > 0.5 AND income > 5.5
+96,17064,0.973,0.97,0.984,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest > 2.5 AND housing_Own <= 0.5 AND voted_prior_pres > 0.5
+85,532,0.979,0.977,0.978,False,False,False,voted_primary > 0.5 AND age <= 30.5 AND news_interest > 3.5 AND party_Democrat > 0.5 AND educ > 4.5 AND age > 27.5
+99,72604,0.984,0.986,0.992,False,False,False,voted_primary > 0.5 AND age > 30.5 AND state_IN <= 0.5 AND news_interest > 2.5 AND housing_Own > 0.5 AND voted_prior_pres > 0.5
