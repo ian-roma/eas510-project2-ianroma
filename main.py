@@ -1,6 +1,15 @@
-"""main.py - for the milestone update 11/23/26
+"""main.py - runs the whole project start to finish 12/6/26
 
-Loads the data cleaned in Stata, splits it by year, fits a dummy baseline and a first decision tree on 2010-2020, and scores both on 2010-2020 and on 2022+2024
+    python main.py      # the 16k respondent sample in data/sample/ -> results/sample/
+    python main.py -- full          # all 459,144 respondents in data/clean/ -> results/full/
+
+Steps:
+    Load the data cleaned in Stata
+    Split by year (train 2010-2020, test 2022 + 2024)
+    Fit a baseline dummy; a first tree with no limits, three hand-tuned experiments, and a grid search tree (depth 3-6)
+    Score each with a 5-fold CV , training and test accuracy, precision, recall, and F1
+    Voter profiles in the .3 - .7 range and three figures (src/evaluate.py)
+    Settings in config.py
 
 Sources: Geron (2022)
     Ch. 2: SimpleImputer, OneHotEncoder, ColumnTransformer, make_pipeline
@@ -57,16 +66,12 @@ prep = ColumnTransformer([ # specifying one recipe for each group of columns (nu
                           OneHotEncoder(handle_unknown="ignore")), CATEGORICAL), # converts categorical values into 0/1 columns; makes sure a category never seen in training gets all 0s
 ])
 
-# quick check while I push 
+# check: 12k training / 4k test rows on the sample (341,973 / 117,171 on the full data)
 print(len(train), len(test)) # prints the number of training and test rows
-    # 12000 4000
-    # meaning 2k people x 6 training years and 2k x 2 test years
-    # import successful!
 
-# Below creates the first models
-# The dummy should always guess "voted"
-# The first tree has no size limits FOR NOW ** will adjust after milestone update ** 
-# This is the baseline and the first tree
+
+# THe models:
+# A baseline dummy, a first tree with no limits, and three experiments that limit the tree's size
 
 models = {
     "dummy": DummyClassifier(strategy="most_frequent"), # the baseline dummy predicts that everyone votes
@@ -109,13 +114,6 @@ for name, model in models.items(): # basic for loop; used Claude AI to help with
 results = pd.DataFrame(rows).round(3) # presents results in a table (rounded to 3 decimal places)
 print(results.to_string(index=False)) # print said table
 results.to_csv(OUT / f"metrics_{Path(DATA).stem}.csv", index=False) # results/full/metrics_ces_clean_full.csv
-    # note to self: after each edit, 
-    # python main.py
-    # git add main.py
-    # git commmit -m "explain what I changed"
-    # git push
-
-
 
 # Voter profiles and figures for the final model (code in src/evaluate.py)
 tuned = models["tuned_tree"]  # the grid-search winner
