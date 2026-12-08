@@ -22,7 +22,7 @@ In sum, instead of private individual scores, my project uses public, validated 
 
 ## Data
 
-All data come from the Cumulative CES Common Content (https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/II2DB6), which combines the yearly Cooperative Election Study surveys. The CES is a large online survey fielded by YouGov that matches respondents to state voter files. It is available for public use on Harvard Database. 
+All data come from the Cumulative CES Common Content (https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/II2DB6), which combines the yearly Cooperative Election Study surveys. The CES is a large online survey fielded by YouGov that matches respondents to state voter files. It is public on Harvard Dataverse under a CC0 1.0 public domain waiver (Kuriwaki 2026)
 
 All cleaning was done in Stata (data/clean_data.do). I kept the even-year elections from 2010 (the first year with both voting measures) to 2024 and dropped respondents with no validated turnout record, which left 471,735 observations. I dropped Louisiana (5,472) since its primary is held on Election Day, and non-citizens (7,119). Therefore, the final data have 459,144 respondents, between 53,154 and 62,548 per year. 
 
@@ -82,7 +82,7 @@ Table 2: baseline vs. full data (higher is better for every score; fewer means e
 
 Figure 1: Accuracy of each model in CV, training, and test
 
-As expected, every tree beats the baseline. The tuned tree reaches .791 accuracy vs. .592 for the baseline, which means that it classifies about 20 more people out of every 100 corectly. The baseline's recall (1.000) and adequate F1 (.743) only come from predicting that everyone votes, so it is useless for targeting purposes.
+As expected, every tree beats the baseline. The tuned tree reaches .791 accuracy vs. .592 for the baseline, which means that it classifies about 20 more people out of every 100 correctly. The baseline's recall (1.000) and adequate F1 (.743) only come from predicting that everyone votes, so it is useless for targeting purposes.
 
 As previously stated, the objective of this project is to help nonpartisan groups find who to target - the experiments here show what does and does not work. My first tree with no limits (tree_one) was unsuccessful - it scores .982 in training but only .702 in CV, with 96,881 leaves, meaning it overfit and memorized individuals rather than learned patterns. Limiting the tree to 20 levels reduced the problem but did not solve it (.808 in training and .737 in CV). Small trees, however, work well: with only 8 leaves, tree_depth3 reached .745 in CV, because most of the information is in voting history (the tuned tree splits first on primary vote, then on prior presidential vote). Accuracy plateaus around .75 - tree_depth10 (.752) and tree_leaf1000 (.753) edged out the tuned tree in CV but needed 678 and 253 leaves. In the grid search, CV only rose from .745 at depth 3 to .749 at depth 6, and leaf size barely mattered ([grid_search.csv](results/full/grid_search.csv)), so the limit comes from the variables rather than the model. Lastly, the grid picked depth 6 with at least 500 people per leaf, which is within .004 of the best CV score, shows no overfitting (train equals CV), and has only 53 leaves, so I kept it. 
 
@@ -110,11 +110,13 @@ Figure 3: Top three levels of the tuned tree
 
 In the 2022 midterm, 8 of the 12 middle profiles stayed between .3 and .7, but 11 of 12 turned out lower than in training, and four fell below .3. In the 2024 presidential election, 10 of 12 stayed in the band; one stayed below .3, and the largest rose to .709. Put simply, the profiles are fairly stable in presidential years, but in a midterm the whole middle shifts down. All saved results are in results/full/ and results/sample/, and all settings are in config.py.
 
+All saved results are in [results/full/](results/full/) and [results/sample/](results/sample/), and all settings are in [config.py](config.py).
+
 ## Discussion
 
 To reiterate, my research question is: can a decision tree trained on 2010-2020 elections identify readable voter profiles with turnout propensities between .3 and .7, and do these profiles stay in that range in 2022 and 2024? The answer to this question is mostly yes. A 53-leaf tree beats the baseline by about 20 points on later elections and finds 12 middle profiles, 8 of which held in 2022 and 10 in 2024. The middle also has a rather clear identity - people who voted for president last time but skipped their primary. In political science terms, these are presidential-year voters whose participation depends on the stakes of the election. For a nonpartisan GOTV campaign, the clearest use is midterm reminders to this group. 
 
-In terms of errors, cross-validation exposed the overfit tree, and a row count caught the data split error. Unfortunately, the model's biggest blind spot is election type - with no midterm variable, each profile averages midterm and presidential years, which is why the middle shifted down in 2022. However, at 49% of respondents, the middle (.3 to .7 voter propensity) is too large to contact in full, so campaigns would need to be even more strategic and splice this group into smaller sections. That is all to say that these findings do not demonstrate that contacting these individuals will increase turnout. Further experimental design and analysis would be required to assess causal effects of voter outreach, such as that by Green & Gerber 2019. In addition, I did not weight particular demographic groups which is common in survey analyses - further model specification is required if these findings were to be used by an actual nonpartisan GOTV campaign. 
+In terms of errors, cross-validation exposed the overfit tree, and a row count caught the data split error. Unfortunately, the model's biggest blind spot is election type - with no midterm variable, each profile averages midterm and presidential years, which is why the middle shifted down in 2022. However, at 49% of respondents, the middle (.3 to .7 voter propensity) is too large to contact in full, so campaigns would need to be even more strategic and split this group into smaller sections. That is all to say that these findings do not demonstrate that contacting these individuals will increase turnout. Further experimental design and analysis would be required to assess causal effects of voter outreach, such as that by Green & Gerber 2019. In addition, I did not weight particular demographic groups which is common in survey analyses - further model specification is required if these findings were to be used by an actual nonpartisan GOTV campaign. 
 
 In sum, my main lessons were to compare against a baseline, choose models by cross-validation, and check row counts. If I were to expand on this project, the next steps would be to add a midterm indicator, re-run the model without certain variables like race and party, use the recommended survey weights, and test these findings on an actual field experiment that can differentiate between outreach methods. 
 
@@ -128,6 +130,8 @@ Ansolabehere, S., & Hersh, E. (2012). Validation: What big data reveal about sur
 Géron, A. (2022). Hands-on machine learning with Scikit-Learn, Keras, and TensorFlow (3rd ed.). O'Reilly Media.
 
 Green, D. P., & Gerber, A. S. (2019). Get out the vote: How to increase voter turnout (4th ed.). Brookings Institution Press.
+
+Kuriwaki, S. (2026). Cumulative CES Common Content (Version 12) [Data set]. Harvard Dataverse. https://doi.org/10.7910/DVN/II2DB6
 
 Nickerson, D. W., & Rogers, T. (2014). Political campaigns and big data. Journal of Economic Perspectives, 28(2), 51–74. https://doi.org/10.1257/jep.28.2.51
 
