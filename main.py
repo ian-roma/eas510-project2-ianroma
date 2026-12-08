@@ -11,20 +11,7 @@ Steps:
     Voter profiles in the .3 - .7 range and three figures (src/evaluate.py)
     Settings in config.py
 
-Sources: Geron (2022)
-    Ch. 2: SimpleImputer, OneHotEncoder, ColumnTransformer, make_pipeline
-    Ch. 3: DummyClassifier, confusion matrix, accuracy, precision, recall, F1
-    Ch. 6: DecisionTreeClassifier 
-
-AI Disclaimer: I used Claude and/or Google AI to:
-    1: Guide me to sections of Geron (2022) that could be helpful in building the decision tree;
-    2: Answer to any confusion I had regarding specific concepts or packages - which packages to download;
-    3: Explain how decision trees are used in applied GOTV campaigns - i.e., general guidance to specific variables and observational n requirements; and 
-    4: Explain errors so I could debug my code independently 
-    5. Generate templates and initial structures
-
 """
-
 # Below are the imports - these load the tools from pandas and scikit learns
     # google AI helped me understand what each of these imports were doing specifically
 
