@@ -146,5 +146,7 @@ AI Disclaimer: I used Claude and/or Google AI to:
         - README.md: how to find runtime and memory in python
         - report.md (this file): how to generate tables and link files in Python; how to generally interpret figures (all writing is my own, however); and
     6. Guide me on certain Github mechanics
+    
+I additionally used Grammarly for grammar/typo checks
 
 All AI recommendations and output were cross-checked with Geron (2022), Codio lectures, class notes, or internet resources
