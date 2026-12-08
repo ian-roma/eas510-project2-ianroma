@@ -78,9 +78,17 @@ Table 2: baseline vs. full data (higher is better for every score; fewer means e
 | tree_leaf1000 | experiment | .753 | .754 | .789 | .806 | .848 | .826 | 253 |
 | tuned_tree | final (depth 6, min leaf 500) | .749 | .749 | .791 | .823 | .823 | .823 | 53 | 
 
-[Bar chart of CV, training, and test accuracy for each model](results/full/accuracy_by_model.png)
+![Bar chart of CV, training, and test accuracy for each model](results/full/accuracy_by_model.png)
+
 Figure 1: Accuracy of each model in CV, training, and test
 
+As expected, every tree beats the baseline. The tuned tree reaches .791 accuracy vs. .592 for the baseline, which means that it classifies about 20 more people out of every 100 corectly. The baseline's recall (1.000) and adequate F1 (.743) only come from predicting that everyone votes, so it is useless for targeting purposes.
+
+As previously stated, the objective of this project is to help nonpartisan groups find cheap and effective GOTV strategies - the experiments here show what does and does not work. My first tree with no limits (tree_one) was unsuccessful - it scores .982 in training but only .702 in CV, with 96,881 leaves, meaning it overfit and memorized individuals rather than learned patterns. Limiting the tree to 20 levels reduced the problem but did not solve it (.808 in training and .737 in CV). Small trees, however, work well: with only 8 leaves, tree_depth3 reached .745 in CV, because most of the information is in voting history (the tuned tree splits first on primary vote, then on prior presidential vote). Accuracy plateaus around .75 - tree_depth10 (.752) and tree_leaf1000 (.753) edged out the tuned tree in CV but needed 678 and 253 leaves. In the grid search, CV only rose from .745 at depth 3 to .749 at depth 6, and leaf size barely mattered (grid_search.csv), so the limit comes from the variables rather than the model. Lastly, the grid picked depth 6 with at least 500 people per leaf, which is within .004 of the best CV score, shows no overfitting (train equals CV), and has only 53 leaves, so I kept it. 
+
+![Confusion matrix of the tuned tree on the 2022 and 2024 test data](results/full/confusion_tuned_tree.png)
+
+Figure 2: Confusion matrix of the tuned tree, test years
 
 
 ## Discussion
